@@ -168,6 +168,8 @@ header.addEventListener('submit', (e) => {
 });
 
 const tiles = document.querySelectorAll('.tile');
+const player1Turn = document.querySelector('.player1-info > div:last-child');
+const player2Turn = document.querySelector('.player2-info > div:last-child');
 
 const mainContent = document.querySelector('.main-content');
 mainContent.addEventListener('click', (e) => {
@@ -207,9 +209,6 @@ function updateGameboard() {
 }
 
 function setTurnIndicator() {
-  const player1Turn = document.querySelector('.player1-info > div:last-child');
-  const player2Turn = document.querySelector('.player2-info > div:last-child');
-
   if (game.getActivePlayer() === player1) {
     player1Turn.textContent = 'your turn!';
     player2Turn.textContent = '';
@@ -225,8 +224,6 @@ function checkForWinner() {
   if (winner) {
     tiles.forEach(tile => tile.classList.remove('available'));
  
-    const player1Turn = document.querySelector('.player1-info > div:last-child');
-    const player2Turn = document.querySelector('.player2-info > div:last-child');
 
     if (winner === player1.getMark()) {
       player1Turn.textContent = 'WINNER!';

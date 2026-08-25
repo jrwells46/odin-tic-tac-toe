@@ -232,8 +232,8 @@ function checkForWinner() {
       player1Turn.textContent = 'WINNER!';
       player2Turn.textContent = '';
     } else if (winner === player2.getMark()) {
-      player2Turn.textContent = 'WINNER!';
       player1Turn.textContent = '';
+      player2Turn.textContent = 'WINNER!';
     } else {
       player1Turn.textContent = 'TIE!';
       player2Turn.textContent = 'TIE';

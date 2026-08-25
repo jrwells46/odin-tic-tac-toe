@@ -1,0 +1,157 @@
+@font-face {
+    font-family: 'LT Perfume';
+    src: url('fonts/LTPerfume-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    src: url('fonts/QuicksandBook-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    src: url('fonts/QuicksandBold-Regular.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+  --color-dark-orange: #DD2E18;
+  --color-bright-orange: #FFAB00;
+  --color-cream: #EDE6D3;
+  --font-size-largest: 4.4rem;
+  --font-size-large: 2.0rem;
+  --font-size-medium: 1.4rem;
+  --font-size-small: 0.9rem;
+  --font-size-smallest: 0.8rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, h5, h6, p {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  line-height: 1.5;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr 50px;
+  background-color: var(--color-bright-orange);
+  font-family: 'Quicksand', sans-serif;
+}
+
+body > div {
+  padding: 10px 150px;
+}
+
+.header {
+  background-color: var(--color-dark-orange);
+  font-size: var(--font-size-largest);
+  display: grid;
+  grid-template-columns: 1fr 320px 1fr;
+  align-items: center;
+  gap: 30px;
+  position: sticky;
+  top: 0;
+}
+
+.header>*:first-child {
+  justify-self: start;
+}
+
+.header>*:last-child {
+  justify-self: end;
+}
+
+.header .logo {
+  font-family: 'LT Perfume', sans-serif;
+  margin-bottom: -1rem; 
+  white-space: nowrap;
+}
+
+.header form {
+  font-size: var(--font-size-medium);
+}
+
+.header .header-button {
+  font-size: var(--font-size-medium);
+  font-family: inherit;
+  color: var(--color-cream);
+  background-color: black;
+  border: none;
+  border-radius: 40px;
+  padding: 20px 30px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.main-content {
+  display: grid;
+  grid-template: 600px / 1fr 600px 1fr;
+  justify-content: center;
+}
+
+.main-content .player-info {
+  font-size: var(--font-size-medium);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-content .player1-info {
+  align-items: start;
+  text-align: left;
+}
+
+.main-content .player2-info {
+  align-items: end;
+  text-align: right;
+}
+
+.main-content .gameboard {
+  background-color: var(--color-dark-orange);
+  display: grid;
+  grid-template-columns: repeat(3, 190px);
+  grid-template-rows: repeat(3, 190px);
+  gap: 15px;
+}
+
+.main-content .gameboard .tile {
+  background-color: var(--color-bright-orange);
+  display: grid;
+  place-content: center;
+  padding: 10px;
+  font-size: var(--font-size-largest);
+}
+
+.main-content .gameboard .tile.available:hover {
+  background-color: var(--color-cream);
+}
+
+.main-content .gameboard .tile button {
+  font-family: inherit;
+  font-size: var(--font-size-large);
+  background-color: inherit;
+  color: black;
+  border: none;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.footer {
+  background-color: black;
+  color: var(--color-cream);
+  display: grid;
+  place-items: center;
+}

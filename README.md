@@ -1,1 +1,1 @@
-# odin-tic-tac-toe
+This project is meant as a demo of JavaScript closures and factory functions.
